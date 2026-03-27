@@ -16,7 +16,10 @@ export class BillsComponent implements OnInit {
 
   ngOnInit(): void {
     this.apiService.get<any[]>('bills').subscribe({
-      next: (data) => this.bills = data,
+      next: (data: any) => {
+        this.bills = data._embedded?.bills || data;
+        console.log('Bills loaded:', this.bills);
+      },
       error: (err) => console.error('Error loading bills', err)
     });
   }

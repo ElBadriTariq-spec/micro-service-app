@@ -16,7 +16,10 @@ export class CustomersComponent implements OnInit {
 
   ngOnInit(): void {
     this.apiService.get<any[]>('customers').subscribe({
-      next: (data) => this.customers = data,
+      next: (data: any) => {
+        this.customers = data._embedded?.customers || data;
+        console.log('Customers loaded:', this.customers);
+      },
       error: (err) => console.error('Error loading customers', err)
     });
   }

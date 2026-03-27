@@ -1,1 +1,13 @@
-<p>bills works!</p>
+<h2>Bills</h2>
+<div class="row">
+  <div class="col-md-6" *ngFor="let bill of bills">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Bill #{{ bill._links.self.href.split('/').pop() }}</h5>
+        <p class="card-text">Date: {{ bill.billingDate | date:'dd/MM/yyyy' }}</p>
+        <p class="card-text">Customer ID: {{ bill.customerId }}</p>
+        <button class="btn btn-primary">View Details</button>
+      </div>
+    </div>
+  </div>
+</div>

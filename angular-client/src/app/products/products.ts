@@ -16,7 +16,10 @@ export class ProductsComponent implements OnInit {
 
   ngOnInit(): void {
     this.apiService.get<any[]>('products').subscribe({
-      next: (data) => this.products = data,
+      next: (data: any) => {
+        this.products = data._embedded?.products || data;
+        console.log('Products loaded:', this.products);
+      },
       error: (err) => console.error('Error loading products', err)
     });
   }
